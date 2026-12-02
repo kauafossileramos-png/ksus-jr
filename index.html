@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rouli e o Vaso Dourado</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <button class="btn ghost small" id="btnMenu" hidden>← Menu</button>
+    <span class="brand" id="brand">Rouli</span>
+    <button class="btn ghost small" id="btnSound" aria-pressed="true">Som: ligado</button>
+  </header>
+
+  <main>
+    <section id="menu">
+      <div class="hero">
+        <div class="hero-rouli" id="heroRouli"></div>
+        <div>
+          <p class="eyebrow">Jogo de matemática básica</p>
+          <h1>Rouli<span>e o Vaso Dourado</span></h1>
+          <p class="lead">Rouli é um cocô pequeno com um sonho enorme: chegar ao Vaso Dourado, no fim do esgoto. Cada conta certa empurra o Rouli para a frente. Cada erro o faz escorregar, e as moscas chegam mais perto.</p>
+        </div>
+      </div>
+      <h2 class="sec">Escolha o esgoto</h2>
+      <div class="worlds" id="worlds"></div>
+      <dl class="rules">
+        <div><dt>Acertou</dt><dd style="margin:0">Rouli avança um passo, você ganha pontos e o combo cresce.</dd></div>
+        <div><dt>Errou</dt><dd style="margin:0">Rouli escorrega um passo para trás, perde uma vida e as moscas se aproximam.</dd></div>
+        <div><dt>Nível</dt><dd style="margin:0">Três acertos seguidos sobem o nível. Dois erros seguidos descem.</dd></div>
+        <div><dt>Vitória</dt><dd style="margin:0">Chegue ao Vaso Dourado. Quanto mais vidas sobrarem, mais estrelas.</dd></div>
+      </dl>
+      <div class="foot"><button class="link" id="btnUnlock">Liberar todos os mundos (modo professor)</button></div>
+    </section>
+
+    <section id="game" hidden>
+      <div class="hud">
+        <div class="stat"><span class="lbl">Mundo</span><strong id="gWorld"></strong></div>
+        <div class="stat"><span class="lbl">Nível</span><strong id="gLevel" class="pill t1"></strong></div>
+        <div class="stat"><span class="lbl">Pontos</span><strong id="score">0</strong></div>
+        <div class="stat"><span class="lbl">Combo</span><strong id="combo">x1</strong></div>
+        <div class="stat"><span class="lbl">Vidas</span><span class="lives" id="lives"></span></div>
+      </div>
+      <div class="track" id="track"></div>
+      <div class="qcard">
+        <div class="qmeta"><span id="stepTxt">Passo 0/10</span><span class="timer" aria-hidden="true"><i id="bar"></i></span></div>
+        <div class="q" id="qText"></div>
+        <div class="answers" id="answers"></div>
+      </div>
+      <div class="fb" id="fb" role="status" aria-live="polite">
+        <div class="txt"><p id="fbMsg">Responda rápido para ganhar pontos extras.</p><p id="fbHint">Use os botões ou as teclas 1 a 4.</p></div>
+        <button class="btn" id="cont" hidden>Continuar</button>
+      </div>
+    </section>
+
+    <section id="result" hidden></section>
+  </main>
+</div>
+<div id="fx" aria-hidden="true"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
